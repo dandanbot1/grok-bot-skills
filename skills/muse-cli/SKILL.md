@@ -61,7 +61,13 @@ muse-cli status     # logged in (unverified): JSON with VM id, chat count, unrea
                     # not logged in (verified): "auth error: no cookies at .../cookies.txt ...", exit code 2
 ```
 
-Ways to log in (all need the account owner; status on this box: **not logged in**):
+Ways to log in (all need the account owner to sign in once):
+
+- **Grok Bot box (verified 14 Dec 2026):** have a browser subagent sign in at https://muse.ai/
+  in the box Chrome (email/phone, then the emailed Meta login code), then run
+  `npm i -g agent-browser` (once) and `muse-cli auth export --browser agent-browser`.
+  The box Chrome already exposes a local debugging port, so no chrome://inspect toggle is
+  needed. Verify with `muse-cli status` (JSON with `vm_id`). Re-run the export when cookies expire.
 
 - **Firefox (easiest, any OS):** owner logs in at https://muse.ai/ in Firefox, then run
   `muse-cli auth export` then `muse-cli status`. Firefox is not installed on this box.
@@ -90,7 +96,7 @@ A WebSocket 502/503/504 is retried automatically and is not an expired login.
 
 ## 3. Common commands (read-only first)
 
-All of these need login; behavior below is from the upstream docs **(unverified)**.
+All of these need login. `status` is verified; the rest are from the upstream docs **(unverified)**.
 
 ```bash
 muse-cli status                                   # VM, chats, unread, identity
