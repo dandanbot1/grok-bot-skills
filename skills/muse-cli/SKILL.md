@@ -123,7 +123,7 @@ muse-cli watch --timeout 60                       # tail live events
 Writes / side effects (act as the user inside their agent; only when asked, never loop):
 
 ```bash
-muse-cli send "message" --wait 120                # send + wait for reply -> {"sent": true, "reply": {...}}
+muse-cli send "message" --thread <id> --wait 120  # send into a side chat + wait -> {"sent": true, "reply": {...}}
 muse-cli send "message" --thread <id> --wait 0    # fire and forget
 muse-cli feed-react <unit-id> love|like|dislike
 muse-cli idea-exec <idea-id> ; muse-cli task-run <task-id>   # agent does real work
@@ -131,6 +131,19 @@ muse-cli session-start --title "x" ; session-rename/pin/archive/delete <id>
 muse-cli delete-turn <message-id> ; muse-cli task-pause/task-resume/task-delete <id>
 muse-cli raw <method> --body '{}' [--param k=v] [--query k=v] [-o FILE]   # any of 457 gateway methods
 ```
+
+## Session management: one side chat per session
+
+Prefer a fresh side chat for each new piece of work instead of the main chat: one side chat = one session.
+
+1. New task or topic: `muse-cli session-start --title "<short topic>"`, then take the new session id
+   from its JSON output (confirm with `muse-cli threads` if unclear).
+2. Send every message for that work with `--thread <session-id>`, and read it back with
+   `muse-cli history --thread <session-id>`.
+3. Follow-ups on the same work reuse that side chat's id (look it up in `muse-cli threads` by title);
+   never mix two tasks in one side chat.
+4. Use the main chat (no `--thread`) only when the user explicitly asks for it.
+5. Don't archive or delete side chats unless asked.
 
 ## 4. Gotchas
 
